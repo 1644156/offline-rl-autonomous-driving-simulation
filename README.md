@@ -99,10 +99,43 @@ CARLA Python API 需要与本地 CARLA 版本匹配，可通过配置 `PYTHONPAT
 
 ## 数据与权重
 
-项目使用 HDF5 格式的专家数据集：
+项目使用 HDF5 格式的专家数据集和 PyTorch 模型权重。相关文件已发布到 GitHub Releases：
+
+[下载数据集与模型权重](https://github.com/1644156/offline-rl-autonomous-driving-simulation/releases/tag/v1.0.0)
+
+Release 中包含：
+
+- `dataset_expert_only.hdf5.part01`
+- `dataset_expert_only.hdf5.part02`
+- `dataset_expert_only.hdf5.part03`
+- `actor_best.pth`
+- `actor_200.pth`
+- `critic_200.pth`
+
+下载后请将模型权重放到对应目录：
+
+```text
+example/params_bc_improved/actor_best.pth
+example/params_offline_dql_improved/actor_200.pth
+example/params_offline_dql_improved/critic_200.pth
+```
+
+数据集为分卷文件，需要合并为：
 
 ```text
 example/dataset_expert_only.hdf5
+```
+
+Windows 合并命令：
+
+```bat
+copy /b dataset_expert_only.hdf5.part01+dataset_expert_only.hdf5.part02+dataset_expert_only.hdf5.part03 dataset_expert_only.hdf5
+```
+
+macOS / Linux 合并命令：
+
+```bash
+cat dataset_expert_only.hdf5.part01 dataset_expert_only.hdf5.part02 dataset_expert_only.hdf5.part03 > dataset_expert_only.hdf5
 ```
 
 训练日志中该数据集规模为：
@@ -110,8 +143,6 @@ example/dataset_expert_only.hdf5
 - transitions：`1,108,239`
 - observations：`(1108239, 307)`
 - actions：`(1108239, 3)`
-
-数据集和 `.pth` 权重文件较大，建议通过 GitHub Releases、网盘或 Hugging Face 单独发布，不建议直接提交到仓库。
 
 ## 训练
 

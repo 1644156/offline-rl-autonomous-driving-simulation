@@ -19,6 +19,7 @@ env/
 
 # Local / generated artifacts
 slides_extracted.txt
+.release_assets/
 *.log
 
 # Datasets and model checkpoints

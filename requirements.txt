@@ -1,0 +1,4 @@
+gymnasium>=0.26.0
+numpy>=1.23.0
+torch>=2.0.0
+h5py>=3.8.0

@@ -1,0 +1,1124 @@
+==================================================
+Improved EasyCarla Offline RL Training Pipeline
+==================================================
+Dataset: /kaggle/input/dataset1/dataset_expert_only.hdf5
+State Dim: 307, Action Dim: 3
+Expert timesteps: 7, QL timesteps: 7
+Expert beta schedule: vp, QL beta schedule: vp
+Expert batch size: 4096, QL batch size: 4096
+Expert LR: 0.0001, QL LR: 2e-05
+Expert lr_decay: True, QL lr_decay: True
+Expert lr_maxt: 1000, QL lr_maxt: 1500
+Expert epochs: 200, QL epochs: 200
+Pin Memory: True, Num Workers: 4
+Q-learning ETA: 1.0
+==================================================
+
+Step 1: Training Expert Model with Behavioral Cloning
+--------------------------------------------------
+Using device: cuda
+Loaded dataset with 1108239 transitions
+Observation shape: (1108239, 307)
+Action shape: (1108239, 3)
+Expert model initialized
+Epoch 1/200, BC Loss: 0.107233
+Epoch 2/200, BC Loss: 0.055461
+Epoch 3/200, BC Loss: 0.051553
+Epoch 4/200, BC Loss: 0.049458
+Epoch 5/200, BC Loss: 0.048460
+Epoch 6/200, BC Loss: 0.047489
+Epoch 7/200, BC Loss: 0.046218
+Epoch 8/200, BC Loss: 0.044973
+Epoch 9/200, BC Loss: 0.043575
+Epoch 10/200, BC Loss: 0.041840
+Epoch 11/200, BC Loss: 0.040455
+Epoch 12/200, BC Loss: 0.039402
+Epoch 13/200, BC Loss: 0.038430
+Epoch 14/200, BC Loss: 0.037301
+Epoch 15/200, BC Loss: 0.036701
+Epoch 16/200, BC Loss: 0.035945
+Epoch 17/200, BC Loss: 0.034996
+Epoch 18/200, BC Loss: 0.034471
+Epoch 19/200, BC Loss: 0.033920
+Epoch 20/200, BC Loss: 0.033590
+Epoch 21/200, BC Loss: 0.032902
+Epoch 22/200, BC Loss: 0.032504
+Epoch 23/200, BC Loss: 0.032128
+Epoch 24/200, BC Loss: 0.031684
+Epoch 25/200, BC Loss: 0.031273
+Epoch 26/200, BC Loss: 0.030959
+Epoch 27/200, BC Loss: 0.030786
+Epoch 28/200, BC Loss: 0.030396
+Epoch 29/200, BC Loss: 0.030177
+Epoch 30/200, BC Loss: 0.029826
+Epoch 31/200, BC Loss: 0.029674
+Epoch 32/200, BC Loss: 0.029482
+Epoch 33/200, BC Loss: 0.029405
+Epoch 34/200, BC Loss: 0.029140
+Epoch 35/200, BC Loss: 0.028924
+Epoch 36/200, BC Loss: 0.028801
+Epoch 37/200, BC Loss: 0.028630
+Epoch 38/200, BC Loss: 0.028455
+Epoch 39/200, BC Loss: 0.028473
+Epoch 40/200, BC Loss: 0.028320
+Epoch 41/200, BC Loss: 0.028048
+Epoch 42/200, BC Loss: 0.028078
+Epoch 43/200, BC Loss: 0.027786
+Epoch 44/200, BC Loss: 0.027761
+Epoch 45/200, BC Loss: 0.027631
+Epoch 46/200, BC Loss: 0.027522
+Epoch 47/200, BC Loss: 0.027304
+Epoch 48/200, BC Loss: 0.027155
+Epoch 49/200, BC Loss: 0.027180
+Epoch 50/200, BC Loss: 0.027101
+Saved checkpoint at epoch 50
+Epoch 51/200, BC Loss: 0.026890
+Epoch 52/200, BC Loss: 0.026931
+Epoch 53/200, BC Loss: 0.026704
+Epoch 54/200, BC Loss: 0.026584
+Epoch 55/200, BC Loss: 0.026598
+Epoch 56/200, BC Loss: 0.026453
+Epoch 57/200, BC Loss: 0.026471
+Epoch 58/200, BC Loss: 0.026308
+Epoch 59/200, BC Loss: 0.026219
+Epoch 60/200, BC Loss: 0.026145
+Epoch 61/200, BC Loss: 0.026184
+Epoch 62/200, BC Loss: 0.025971
+Epoch 63/200, BC Loss: 0.025910
+Epoch 64/200, BC Loss: 0.025855
+Epoch 65/200, BC Loss: 0.025691
+Epoch 66/200, BC Loss: 0.025729
+Epoch 67/200, BC Loss: 0.025663
+Epoch 68/200, BC Loss: 0.025459
+Epoch 69/200, BC Loss: 0.025566
+Epoch 70/200, BC Loss: 0.025320
+Epoch 71/200, BC Loss: 0.025235
+Epoch 72/200, BC Loss: 0.024998
+Epoch 73/200, BC Loss: 0.025124
+Epoch 74/200, BC Loss: 0.025047
+Epoch 75/200, BC Loss: 0.024971
+Epoch 76/200, BC Loss: 0.024911
+Epoch 77/200, BC Loss: 0.024862
+Epoch 78/200, BC Loss: 0.024537
+Epoch 79/200, BC Loss: 0.024742
+Epoch 80/200, BC Loss: 0.024490
+Epoch 81/200, BC Loss: 0.024572
+Epoch 82/200, BC Loss: 0.024480
+Epoch 83/200, BC Loss: 0.024391
+Epoch 84/200, BC Loss: 0.024365
+Epoch 85/200, BC Loss: 0.024197
+Epoch 86/200, BC Loss: 0.024111
+Epoch 87/200, BC Loss: 0.024089
+Epoch 88/200, BC Loss: 0.023945
+Epoch 89/200, BC Loss: 0.023974
+Epoch 90/200, BC Loss: 0.023910
+Epoch 91/200, BC Loss: 0.023911
+Epoch 92/200, BC Loss: 0.023724
+Epoch 93/200, BC Loss: 0.023741
+Epoch 94/200, BC Loss: 0.023725
+Epoch 95/200, BC Loss: 0.023649
+Epoch 96/200, BC Loss: 0.023353
+Epoch 97/200, BC Loss: 0.023483
+Epoch 98/200, BC Loss: 0.023296
+Epoch 99/200, BC Loss: 0.023298
+Epoch 100/200, BC Loss: 0.023374
+Saved checkpoint at epoch 100
+Epoch 101/200, BC Loss: 0.023118
+Epoch 102/200, BC Loss: 0.023105
+Epoch 103/200, BC Loss: 0.023254
+Epoch 104/200, BC Loss: 0.023138
+Epoch 105/200, BC Loss: 0.022957
+Epoch 106/200, BC Loss: 0.022971
+Epoch 107/200, BC Loss: 0.022868
+Epoch 108/200, BC Loss: 0.023014
+Epoch 109/200, BC Loss: 0.022821
+Epoch 110/200, BC Loss: 0.022768
+Epoch 111/200, BC Loss: 0.022672
+Epoch 112/200, BC Loss: 0.022642
+Epoch 113/200, BC Loss: 0.022676
+Epoch 114/200, BC Loss: 0.022445
+Epoch 115/200, BC Loss: 0.022409
+Epoch 116/200, BC Loss: 0.022689
+Epoch 117/200, BC Loss: 0.022412
+Epoch 118/200, BC Loss: 0.022495
+Epoch 119/200, BC Loss: 0.022511
+Epoch 120/200, BC Loss: 0.022079
+Epoch 121/200, BC Loss: 0.022259
+Epoch 122/200, BC Loss: 0.022153
+Epoch 123/200, BC Loss: 0.022122
+Epoch 124/200, BC Loss: 0.022082
+Epoch 125/200, BC Loss: 0.022163
+Epoch 126/200, BC Loss: 0.022160
+Epoch 127/200, BC Loss: 0.022052
+Epoch 128/200, BC Loss: 0.022072
+Epoch 129/200, BC Loss: 0.021941
+Epoch 130/200, BC Loss: 0.022105
+Epoch 131/200, BC Loss: 0.021858
+Epoch 132/200, BC Loss: 0.021842
+Epoch 133/200, BC Loss: 0.021763
+Epoch 134/200, BC Loss: 0.021910
+Epoch 135/200, BC Loss: 0.021775
+Epoch 136/200, BC Loss: 0.021790
+Epoch 137/200, BC Loss: 0.021686
+Epoch 138/200, BC Loss: 0.021691
+Epoch 139/200, BC Loss: 0.021572
+Epoch 140/200, BC Loss: 0.021690
+Epoch 141/200, BC Loss: 0.021596
+Epoch 142/200, BC Loss: 0.021628
+Epoch 143/200, BC Loss: 0.021505
+Epoch 144/200, BC Loss: 0.021618
+Epoch 145/200, BC Loss: 0.021585
+Epoch 146/200, BC Loss: 0.021411
+Epoch 147/200, BC Loss: 0.021481
+Epoch 148/200, BC Loss: 0.021334
+Epoch 149/200, BC Loss: 0.021203
+Epoch 150/200, BC Loss: 0.021234
+Saved checkpoint at epoch 150
+Epoch 151/200, BC Loss: 0.021401
+Epoch 152/200, BC Loss: 0.021234
+Epoch 153/200, BC Loss: 0.021124
+Epoch 154/200, BC Loss: 0.021088
+Epoch 155/200, BC Loss: 0.021121
+Epoch 156/200, BC Loss: 0.020995
+Epoch 157/200, BC Loss: 0.021070
+Epoch 158/200, BC Loss: 0.020982
+Epoch 159/200, BC Loss: 0.021109
+Epoch 160/200, BC Loss: 0.021073
+Epoch 161/200, BC Loss: 0.020989
+Epoch 162/200, BC Loss: 0.020900
+Epoch 163/200, BC Loss: 0.020955
+Epoch 164/200, BC Loss: 0.020858
+Epoch 165/200, BC Loss: 0.020836
+Epoch 166/200, BC Loss: 0.020854
+Epoch 167/200, BC Loss: 0.020662
+Epoch 168/200, BC Loss: 0.020889
+Epoch 169/200, BC Loss: 0.020756
+Epoch 170/200, BC Loss: 0.020764
+Epoch 171/200, BC Loss: 0.020785
+Epoch 172/200, BC Loss: 0.020808
+Epoch 173/200, BC Loss: 0.020779
+Epoch 174/200, BC Loss: 0.020836
+Epoch 175/200, BC Loss: 0.020420
+Epoch 176/200, BC Loss: 0.020591
+Epoch 177/200, BC Loss: 0.020480
+Epoch 178/200, BC Loss: 0.020424
+Epoch 179/200, BC Loss: 0.020526
+Epoch 180/200, BC Loss: 0.020424
+Epoch 181/200, BC Loss: 0.020346
+Epoch 182/200, BC Loss: 0.020569
+Epoch 183/200, BC Loss: 0.020374
+Epoch 184/200, BC Loss: 0.020542
+Epoch 185/200, BC Loss: 0.020408
+Epoch 186/200, BC Loss: 0.020456
+Epoch 187/200, BC Loss: 0.020207
+Epoch 188/200, BC Loss: 0.020180
+Epoch 189/200, BC Loss: 0.020337
+Epoch 190/200, BC Loss: 0.020282
+Epoch 191/200, BC Loss: 0.020322
+Epoch 192/200, BC Loss: 0.020218
+Epoch 193/200, BC Loss: 0.020275
+Epoch 194/200, BC Loss: 0.020282
+Epoch 195/200, BC Loss: 0.020189
+Epoch 196/200, BC Loss: 0.020056
+Epoch 197/200, BC Loss: 0.020108
+Epoch 198/200, BC Loss: 0.020154
+Epoch 199/200, BC Loss: 0.020010
+Epoch 200/200, BC Loss: 0.020135
+Saved checkpoint at epoch 200
+Final expert model saved to /kaggle/working/bc/actor_best.pth
+
+Step 2: Training Q-Learning Model with Expert Initialization
+--------------------------------------------------
+Using device: cuda
+Loaded dataset with 1108239 transitions
+Observation shape: (1108239, 307)
+Action shape: (1108239, 3)
+Q-learning model initialized
+Loading expert model from /kaggle/working/bc/actor_best.pth
+Expert model loaded successfully
+Epoch 1/200
+  BC Loss: 0.043580, QL Loss: -0.798685
+  Actor Loss: -0.755104, Critic Loss: 31.013162
+  Current Eta: 1.000
+New best model saved with BC loss: 0.043580 at epoch 1
+Epoch 2/200
+  BC Loss: 0.072640, QL Loss: -0.861921
+  Actor Loss: -0.789281, Critic Loss: 33.476136
+  Current Eta: 1.000
+Epoch 3/200
+  BC Loss: 0.071140, QL Loss: -0.906022
+  Actor Loss: -0.834882, Critic Loss: 33.381685
+  Current Eta: 1.000
+Epoch 4/200
+  BC Loss: 0.059482, QL Loss: -0.930838
+  Actor Loss: -0.871356, Critic Loss: 32.974106
+  Current Eta: 1.000
+Epoch 5/200
+  BC Loss: 0.056633, QL Loss: -0.940520
+  Actor Loss: -0.883887, Critic Loss: 38.219767
+  Current Eta: 1.000
+Epoch 6/200
+  BC Loss: 0.055107, QL Loss: -0.947352
+  Actor Loss: -0.892246, Critic Loss: 38.658562
+  Current Eta: 1.000
+Epoch 7/200
+  BC Loss: 0.052895, QL Loss: -0.951272
+  Actor Loss: -0.898377, Critic Loss: 42.501796
+  Current Eta: 1.000
+Epoch 8/200
+  BC Loss: 0.050695, QL Loss: -0.955669
+  Actor Loss: -0.904974, Critic Loss: 46.031296
+  Current Eta: 1.000
+Epoch 9/200
+  BC Loss: 0.047594, QL Loss: -0.961148
+  Actor Loss: -0.913554, Critic Loss: 49.361378
+  Current Eta: 1.000
+Epoch 10/200
+  BC Loss: 0.044811, QL Loss: -0.967003
+  Actor Loss: -0.922192, Critic Loss: 51.336669
+  Current Eta: 1.000
+Epoch 11/200
+  BC Loss: 0.043329, QL Loss: -0.974486
+  Actor Loss: -0.931157, Critic Loss: 53.262361
+  Current Eta: 1.000
+New best model saved with BC loss: 0.043329 at epoch 11
+Epoch 12/200
+  BC Loss: 0.042028, QL Loss: -0.978114
+  Actor Loss: -0.936087, Critic Loss: 54.493815
+  Current Eta: 1.000
+New best model saved with BC loss: 0.042028 at epoch 12
+Epoch 13/200
+  BC Loss: 0.040481, QL Loss: -0.980984
+  Actor Loss: -0.940502, Critic Loss: 57.017260
+  Current Eta: 1.000
+New best model saved with BC loss: 0.040481 at epoch 13
+Epoch 14/200
+  BC Loss: 0.039536, QL Loss: -0.983700
+  Actor Loss: -0.944164, Critic Loss: 59.935909
+  Current Eta: 1.000
+New best model saved with BC loss: 0.039536 at epoch 14
+Epoch 15/200
+  BC Loss: 0.038573, QL Loss: -0.986295
+  Actor Loss: -0.947722, Critic Loss: 63.725784
+  Current Eta: 1.000
+New best model saved with BC loss: 0.038573 at epoch 15
+Epoch 16/200
+  BC Loss: 0.037630, QL Loss: -0.987983
+  Actor Loss: -0.950353, Critic Loss: 69.066029
+  Current Eta: 1.000
+New best model saved with BC loss: 0.037630 at epoch 16
+Epoch 17/200
+  BC Loss: 0.037027, QL Loss: -0.989297
+  Actor Loss: -0.952270, Critic Loss: 73.560499
+  Current Eta: 1.000
+New best model saved with BC loss: 0.037027 at epoch 17
+Epoch 18/200
+  BC Loss: 0.035995, QL Loss: -0.990353
+  Actor Loss: -0.954358, Critic Loss: 78.059622
+  Current Eta: 1.000
+New best model saved with BC loss: 0.035995 at epoch 18
+Epoch 19/200
+  BC Loss: 0.035065, QL Loss: -0.991489
+  Actor Loss: -0.956424, Critic Loss: 82.780145
+  Current Eta: 1.000
+New best model saved with BC loss: 0.035065 at epoch 19
+Epoch 20/200
+  BC Loss: 0.034341, QL Loss: -0.992074
+  Actor Loss: -0.957733, Critic Loss: 86.458149
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_20.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_20.pth
+New best model saved with BC loss: 0.034341 at epoch 20
+Epoch 21/200
+  BC Loss: 0.033595, QL Loss: -0.992526
+  Actor Loss: -0.958931, Critic Loss: 92.276708
+  Current Eta: 1.000
+New best model saved with BC loss: 0.033595 at epoch 21
+Epoch 22/200
+  BC Loss: 0.033091, QL Loss: -0.993161
+  Actor Loss: -0.960070, Critic Loss: 94.553134
+  Current Eta: 1.000
+New best model saved with BC loss: 0.033091 at epoch 22
+Epoch 23/200
+  BC Loss: 0.032138, QL Loss: -0.993430
+  Actor Loss: -0.961292, Critic Loss: 97.560069
+  Current Eta: 1.000
+New best model saved with BC loss: 0.032138 at epoch 23
+Epoch 24/200
+  BC Loss: 0.031884, QL Loss: -0.993630
+  Actor Loss: -0.961747, Critic Loss: 101.041367
+  Current Eta: 1.000
+New best model saved with BC loss: 0.031884 at epoch 24
+Epoch 25/200
+  BC Loss: 0.031393, QL Loss: -0.993665
+  Actor Loss: -0.962272, Critic Loss: 105.135405
+  Current Eta: 1.000
+New best model saved with BC loss: 0.031393 at epoch 25
+Epoch 26/200
+  BC Loss: 0.030980, QL Loss: -0.993920
+  Actor Loss: -0.962939, Critic Loss: 107.671013
+  Current Eta: 1.000
+New best model saved with BC loss: 0.030980 at epoch 26
+Epoch 27/200
+  BC Loss: 0.030609, QL Loss: -0.994099
+  Actor Loss: -0.963490, Critic Loss: 110.093935
+  Current Eta: 1.000
+New best model saved with BC loss: 0.030609 at epoch 27
+Epoch 28/200
+  BC Loss: 0.030029, QL Loss: -0.994427
+  Actor Loss: -0.964398, Critic Loss: 112.368930
+  Current Eta: 1.000
+New best model saved with BC loss: 0.030029 at epoch 28
+Epoch 29/200
+  BC Loss: 0.029820, QL Loss: -0.994815
+  Actor Loss: -0.964995, Critic Loss: 116.621958
+  Current Eta: 1.000
+New best model saved with BC loss: 0.029820 at epoch 29
+Epoch 30/200
+  BC Loss: 0.029567, QL Loss: -0.995145
+  Actor Loss: -0.965578, Critic Loss: 117.517315
+  Current Eta: 1.000
+New best model saved with BC loss: 0.029567 at epoch 30
+Epoch 31/200
+  BC Loss: 0.029145, QL Loss: -0.995522
+  Actor Loss: -0.966377, Critic Loss: 120.021585
+  Current Eta: 1.000
+New best model saved with BC loss: 0.029145 at epoch 31
+Epoch 32/200
+  BC Loss: 0.029011, QL Loss: -0.996007
+  Actor Loss: -0.966996, Critic Loss: 120.594966
+  Current Eta: 1.000
+New best model saved with BC loss: 0.029011 at epoch 32
+Epoch 33/200
+  BC Loss: 0.028855, QL Loss: -0.996419
+  Actor Loss: -0.967563, Critic Loss: 127.330950
+  Current Eta: 1.000
+New best model saved with BC loss: 0.028855 at epoch 33
+Epoch 34/200
+  BC Loss: 0.028501, QL Loss: -0.996732
+  Actor Loss: -0.968231, Critic Loss: 125.275435
+  Current Eta: 1.000
+New best model saved with BC loss: 0.028501 at epoch 34
+Epoch 35/200
+  BC Loss: 0.028240, QL Loss: -0.997162
+  Actor Loss: -0.968922, Critic Loss: 126.717569
+  Current Eta: 1.000
+New best model saved with BC loss: 0.028240 at epoch 35
+Epoch 36/200
+  BC Loss: 0.028265, QL Loss: -0.997404
+  Actor Loss: -0.969139, Critic Loss: 130.551130
+  Current Eta: 1.000
+Epoch 37/200
+  BC Loss: 0.028129, QL Loss: -0.997609
+  Actor Loss: -0.969480, Critic Loss: 134.149177
+  Current Eta: 1.000
+New best model saved with BC loss: 0.028129 at epoch 37
+Epoch 38/200
+  BC Loss: 0.027908, QL Loss: -0.997744
+  Actor Loss: -0.969836, Critic Loss: 133.269672
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027908 at epoch 38
+Epoch 39/200
+  BC Loss: 0.027860, QL Loss: -0.997761
+  Actor Loss: -0.969901, Critic Loss: 133.577017
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027860 at epoch 39
+Epoch 40/200
+  BC Loss: 0.027660, QL Loss: -0.997786
+  Actor Loss: -0.970126, Critic Loss: 137.588724
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_40.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_40.pth
+New best model saved with BC loss: 0.027660 at epoch 40
+Epoch 41/200
+  BC Loss: 0.027488, QL Loss: -0.998035
+  Actor Loss: -0.970547, Critic Loss: 140.056958
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027488 at epoch 41
+Epoch 42/200
+  BC Loss: 0.027431, QL Loss: -0.998140
+  Actor Loss: -0.970709, Critic Loss: 143.827451
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027431 at epoch 42
+Epoch 43/200
+  BC Loss: 0.027262, QL Loss: -0.998344
+  Actor Loss: -0.971082, Critic Loss: 143.163907
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027262 at epoch 43
+Epoch 44/200
+  BC Loss: 0.027109, QL Loss: -0.998487
+  Actor Loss: -0.971378, Critic Loss: 145.550241
+  Current Eta: 1.000
+New best model saved with BC loss: 0.027109 at epoch 44
+Epoch 45/200
+  BC Loss: 0.027165, QL Loss: -0.998716
+  Actor Loss: -0.971550, Critic Loss: 146.113145
+  Current Eta: 1.000
+Epoch 46/200
+  BC Loss: 0.026878, QL Loss: -0.998677
+  Actor Loss: -0.971799, Critic Loss: 148.544908
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026878 at epoch 46
+Epoch 47/200
+  BC Loss: 0.026898, QL Loss: -0.998767
+  Actor Loss: -0.971869, Critic Loss: 150.445764
+  Current Eta: 1.000
+Epoch 48/200
+  BC Loss: 0.026895, QL Loss: -0.998940
+  Actor Loss: -0.972046, Critic Loss: 153.000403
+  Current Eta: 1.000
+Epoch 49/200
+  BC Loss: 0.026846, QL Loss: -0.998917
+  Actor Loss: -0.972071, Critic Loss: 152.461862
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026846 at epoch 49
+Epoch 50/200
+  BC Loss: 0.026627, QL Loss: -0.999032
+  Actor Loss: -0.972404, Critic Loss: 155.866284
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026627 at epoch 50
+Epoch 51/200
+  BC Loss: 0.026499, QL Loss: -0.998970
+  Actor Loss: -0.972471, Critic Loss: 159.292678
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026499 at epoch 51
+Epoch 52/200
+  BC Loss: 0.026717, QL Loss: -0.998917
+  Actor Loss: -0.972201, Critic Loss: 162.129732
+  Current Eta: 1.000
+Epoch 53/200
+  BC Loss: 0.026654, QL Loss: -0.998893
+  Actor Loss: -0.972238, Critic Loss: 163.441491
+  Current Eta: 1.000
+Epoch 54/200
+  BC Loss: 0.026536, QL Loss: -0.999011
+  Actor Loss: -0.972475, Critic Loss: 163.600563
+  Current Eta: 1.000
+Epoch 55/200
+  BC Loss: 0.026418, QL Loss: -0.999047
+  Actor Loss: -0.972629, Critic Loss: 168.189373
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026418 at epoch 55
+Epoch 56/200
+  BC Loss: 0.026417, QL Loss: -0.999059
+  Actor Loss: -0.972641, Critic Loss: 166.839881
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026417 at epoch 56
+Epoch 57/200
+  BC Loss: 0.026208, QL Loss: -0.999143
+  Actor Loss: -0.972934, Critic Loss: 171.780441
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026208 at epoch 57
+Epoch 58/200
+  BC Loss: 0.026198, QL Loss: -0.999125
+  Actor Loss: -0.972927, Critic Loss: 170.031226
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026198 at epoch 58
+Epoch 59/200
+  BC Loss: 0.026183, QL Loss: -0.999213
+  Actor Loss: -0.973030, Critic Loss: 167.812066
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026183 at epoch 59
+Epoch 60/200
+  BC Loss: 0.026302, QL Loss: -0.999148
+  Actor Loss: -0.972846, Critic Loss: 171.913274
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_60.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_60.pth
+Epoch 61/200
+  BC Loss: 0.026231, QL Loss: -0.999270
+  Actor Loss: -0.973039, Critic Loss: 169.523827
+  Current Eta: 1.000
+Epoch 62/200
+  BC Loss: 0.026048, QL Loss: -0.999159
+  Actor Loss: -0.973111, Critic Loss: 175.657322
+  Current Eta: 1.000
+New best model saved with BC loss: 0.026048 at epoch 62
+Epoch 63/200
+  BC Loss: 0.026260, QL Loss: -0.999225
+  Actor Loss: -0.972965, Critic Loss: 176.155429
+  Current Eta: 1.000
+Epoch 64/200
+  BC Loss: 0.025780, QL Loss: -0.999421
+  Actor Loss: -0.973640, Critic Loss: 174.972107
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025780 at epoch 64
+Epoch 65/200
+  BC Loss: 0.025853, QL Loss: -0.999282
+  Actor Loss: -0.973429, Critic Loss: 176.481301
+  Current Eta: 1.000
+Epoch 66/200
+  BC Loss: 0.025829, QL Loss: -0.999353
+  Actor Loss: -0.973525, Critic Loss: 179.325010
+  Current Eta: 1.000
+Epoch 67/200
+  BC Loss: 0.025752, QL Loss: -0.999421
+  Actor Loss: -0.973669, Critic Loss: 171.152542
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025752 at epoch 67
+Epoch 68/200
+  BC Loss: 0.025922, QL Loss: -0.999277
+  Actor Loss: -0.973355, Critic Loss: 178.504469
+  Current Eta: 1.000
+Epoch 69/200
+  BC Loss: 0.025922, QL Loss: -0.999326
+  Actor Loss: -0.973404, Critic Loss: 182.945567
+  Current Eta: 1.000
+Epoch 70/200
+  BC Loss: 0.025642, QL Loss: -0.999418
+  Actor Loss: -0.973776, Critic Loss: 178.857613
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025642 at epoch 70
+Epoch 71/200
+  BC Loss: 0.025730, QL Loss: -0.999410
+  Actor Loss: -0.973680, Critic Loss: 185.174127
+  Current Eta: 1.000
+Epoch 72/200
+  BC Loss: 0.025645, QL Loss: -0.999475
+  Actor Loss: -0.973830, Critic Loss: 181.816403
+  Current Eta: 1.000
+Epoch 73/200
+  BC Loss: 0.025639, QL Loss: -0.999428
+  Actor Loss: -0.973788, Critic Loss: 182.544392
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025639 at epoch 73
+Epoch 74/200
+  BC Loss: 0.025933, QL Loss: -0.999451
+  Actor Loss: -0.973519, Critic Loss: 184.194142
+  Current Eta: 1.000
+Epoch 75/200
+  BC Loss: 0.025658, QL Loss: -0.999463
+  Actor Loss: -0.973805, Critic Loss: 183.528133
+  Current Eta: 1.000
+Epoch 76/200
+  BC Loss: 0.025824, QL Loss: -0.999475
+  Actor Loss: -0.973651, Critic Loss: 188.861982
+  Current Eta: 1.000
+Epoch 77/200
+  BC Loss: 0.025870, QL Loss: -0.999516
+  Actor Loss: -0.973646, Critic Loss: 188.272061
+  Current Eta: 1.000
+Epoch 78/200
+  BC Loss: 0.025784, QL Loss: -0.999480
+  Actor Loss: -0.973696, Critic Loss: 189.750475
+  Current Eta: 1.000
+Epoch 79/200
+  BC Loss: 0.025815, QL Loss: -0.999517
+  Actor Loss: -0.973702, Critic Loss: 187.475358
+  Current Eta: 1.000
+Epoch 80/200
+  BC Loss: 0.025673, QL Loss: -0.999490
+  Actor Loss: -0.973817, Critic Loss: 190.144157
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_80.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_80.pth
+Epoch 81/200
+  BC Loss: 0.025720, QL Loss: -0.999529
+  Actor Loss: -0.973809, Critic Loss: 190.419097
+  Current Eta: 1.000
+Epoch 82/200
+  BC Loss: 0.025492, QL Loss: -0.999574
+  Actor Loss: -0.974081, Critic Loss: 187.982023
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025492 at epoch 82
+Epoch 83/200
+  BC Loss: 0.025563, QL Loss: -0.999531
+  Actor Loss: -0.973968, Critic Loss: 191.843142
+  Current Eta: 1.000
+Epoch 84/200
+  BC Loss: 0.025649, QL Loss: -0.999676
+  Actor Loss: -0.974027, Critic Loss: 192.840260
+  Current Eta: 1.000
+Epoch 85/200
+  BC Loss: 0.025655, QL Loss: -0.999682
+  Actor Loss: -0.974027, Critic Loss: 189.811753
+  Current Eta: 1.000
+Epoch 86/200
+  BC Loss: 0.025518, QL Loss: -0.999630
+  Actor Loss: -0.974112, Critic Loss: 193.002334
+  Current Eta: 1.000
+Epoch 87/200
+  BC Loss: 0.025481, QL Loss: -0.999645
+  Actor Loss: -0.974164, Critic Loss: 195.272568
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025481 at epoch 87
+Epoch 88/200
+  BC Loss: 0.025579, QL Loss: -0.999657
+  Actor Loss: -0.974078, Critic Loss: 191.593457
+  Current Eta: 1.000
+Epoch 89/200
+  BC Loss: 0.025458, QL Loss: -0.999713
+  Actor Loss: -0.974255, Critic Loss: 197.298792
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025458 at epoch 89
+Epoch 90/200
+  BC Loss: 0.025491, QL Loss: -0.999683
+  Actor Loss: -0.974191, Critic Loss: 192.387540
+  Current Eta: 1.000
+Epoch 91/200
+  BC Loss: 0.025613, QL Loss: -0.999664
+  Actor Loss: -0.974051, Critic Loss: 194.215709
+  Current Eta: 1.000
+Epoch 92/200
+  BC Loss: 0.025654, QL Loss: -0.999700
+  Actor Loss: -0.974046, Critic Loss: 191.681089
+  Current Eta: 1.000
+Epoch 93/200
+  BC Loss: 0.025298, QL Loss: -0.999665
+  Actor Loss: -0.974367, Critic Loss: 191.513556
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025298 at epoch 93
+Epoch 94/200
+  BC Loss: 0.025469, QL Loss: -0.999730
+  Actor Loss: -0.974261, Critic Loss: 197.790604
+  Current Eta: 1.000
+Epoch 95/200
+  BC Loss: 0.025456, QL Loss: -0.999675
+  Actor Loss: -0.974219, Critic Loss: 193.526817
+  Current Eta: 1.000
+Epoch 96/200
+  BC Loss: 0.025427, QL Loss: -0.999716
+  Actor Loss: -0.974290, Critic Loss: 197.010915
+  Current Eta: 1.000
+Epoch 97/200
+  BC Loss: 0.025534, QL Loss: -0.999707
+  Actor Loss: -0.974172, Critic Loss: 192.772208
+  Current Eta: 1.000
+Epoch 98/200
+  BC Loss: 0.025606, QL Loss: -0.999816
+  Actor Loss: -0.974210, Critic Loss: 201.085725
+  Current Eta: 1.000
+Epoch 99/200
+  BC Loss: 0.025469, QL Loss: -0.999693
+  Actor Loss: -0.974224, Critic Loss: 197.545666
+  Current Eta: 1.000
+Epoch 100/200
+  BC Loss: 0.025542, QL Loss: -0.999767
+  Actor Loss: -0.974225, Critic Loss: 195.828621
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_100.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_100.pth
+Epoch 101/200
+  BC Loss: 0.025504, QL Loss: -0.999754
+  Actor Loss: -0.974250, Critic Loss: 194.317642
+  Current Eta: 1.000
+Epoch 102/200
+  BC Loss: 0.025454, QL Loss: -0.999672
+  Actor Loss: -0.974218, Critic Loss: 195.869228
+  Current Eta: 1.000
+Epoch 103/200
+  BC Loss: 0.025467, QL Loss: -0.999626
+  Actor Loss: -0.974159, Critic Loss: 195.370756
+  Current Eta: 1.000
+Epoch 104/200
+  BC Loss: 0.025635, QL Loss: -0.999818
+  Actor Loss: -0.974183, Critic Loss: 196.016358
+  Current Eta: 1.000
+Epoch 105/200
+  BC Loss: 0.025470, QL Loss: -0.999797
+  Actor Loss: -0.974327, Critic Loss: 197.884272
+  Current Eta: 1.000
+Epoch 106/200
+  BC Loss: 0.025392, QL Loss: -0.999717
+  Actor Loss: -0.974325, Critic Loss: 193.516939
+  Current Eta: 1.000
+Epoch 107/200
+  BC Loss: 0.025549, QL Loss: -0.999847
+  Actor Loss: -0.974298, Critic Loss: 195.106270
+  Current Eta: 1.000
+Epoch 108/200
+  BC Loss: 0.025573, QL Loss: -0.999768
+  Actor Loss: -0.974195, Critic Loss: 199.733549
+  Current Eta: 1.000
+Epoch 109/200
+  BC Loss: 0.025511, QL Loss: -0.999876
+  Actor Loss: -0.974365, Critic Loss: 197.708216
+  Current Eta: 1.000
+Epoch 110/200
+  BC Loss: 0.025495, QL Loss: -0.999815
+  Actor Loss: -0.974321, Critic Loss: 196.886322
+  Current Eta: 1.000
+Epoch 111/200
+  BC Loss: 0.025310, QL Loss: -0.999878
+  Actor Loss: -0.974568, Critic Loss: 198.072501
+  Current Eta: 1.000
+Epoch 112/200
+  BC Loss: 0.025545, QL Loss: -0.999880
+  Actor Loss: -0.974335, Critic Loss: 194.955278
+  Current Eta: 1.000
+Epoch 113/200
+  BC Loss: 0.025504, QL Loss: -0.999749
+  Actor Loss: -0.974245, Critic Loss: 197.925605
+  Current Eta: 1.000
+Epoch 114/200
+  BC Loss: 0.025340, QL Loss: -0.999853
+  Actor Loss: -0.974513, Critic Loss: 197.156457
+  Current Eta: 1.000
+Epoch 115/200
+  BC Loss: 0.025413, QL Loss: -0.999813
+  Actor Loss: -0.974400, Critic Loss: 197.858445
+  Current Eta: 1.000
+Epoch 116/200
+  BC Loss: 0.025469, QL Loss: -0.999899
+  Actor Loss: -0.974430, Critic Loss: 199.920638
+  Current Eta: 1.000
+Epoch 117/200
+  BC Loss: 0.025407, QL Loss: -0.999818
+  Actor Loss: -0.974411, Critic Loss: 195.481978
+  Current Eta: 1.000
+Epoch 118/200
+  BC Loss: 0.025505, QL Loss: -0.999833
+  Actor Loss: -0.974328, Critic Loss: 196.704219
+  Current Eta: 1.000
+Epoch 119/200
+  BC Loss: 0.025508, QL Loss: -0.999897
+  Actor Loss: -0.974389, Critic Loss: 201.714323
+  Current Eta: 1.000
+Epoch 120/200
+  BC Loss: 0.025354, QL Loss: -0.999829
+  Actor Loss: -0.974475, Critic Loss: 196.119652
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_120.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_120.pth
+Epoch 121/200
+  BC Loss: 0.025410, QL Loss: -0.999925
+  Actor Loss: -0.974515, Critic Loss: 198.330754
+  Current Eta: 1.000
+Epoch 122/200
+  BC Loss: 0.025310, QL Loss: -0.999845
+  Actor Loss: -0.974534, Critic Loss: 198.534103
+  Current Eta: 1.000
+Epoch 123/200
+  BC Loss: 0.025496, QL Loss: -0.999896
+  Actor Loss: -0.974401, Critic Loss: 197.618049
+  Current Eta: 1.000
+Epoch 124/200
+  BC Loss: 0.025291, QL Loss: -0.999847
+  Actor Loss: -0.974556, Critic Loss: 199.840310
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025291 at epoch 124
+Epoch 125/200
+  BC Loss: 0.025339, QL Loss: -0.999827
+  Actor Loss: -0.974488, Critic Loss: 199.135633
+  Current Eta: 1.000
+Epoch 126/200
+  BC Loss: 0.025471, QL Loss: -0.999876
+  Actor Loss: -0.974406, Critic Loss: 201.163650
+  Current Eta: 1.000
+Epoch 127/200
+  BC Loss: 0.025282, QL Loss: -0.999948
+  Actor Loss: -0.974666, Critic Loss: 197.844810
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025282 at epoch 127
+Epoch 128/200
+  BC Loss: 0.025376, QL Loss: -0.999902
+  Actor Loss: -0.974526, Critic Loss: 200.441781
+  Current Eta: 1.000
+Epoch 129/200
+  BC Loss: 0.025286, QL Loss: -0.999904
+  Actor Loss: -0.974618, Critic Loss: 198.950455
+  Current Eta: 1.000
+Epoch 130/200
+  BC Loss: 0.025302, QL Loss: -0.999864
+  Actor Loss: -0.974562, Critic Loss: 202.466631
+  Current Eta: 1.000
+Epoch 131/200
+  BC Loss: 0.025457, QL Loss: -0.999956
+  Actor Loss: -0.974499, Critic Loss: 203.904021
+  Current Eta: 1.000
+Epoch 132/200
+  BC Loss: 0.025313, QL Loss: -0.999844
+  Actor Loss: -0.974531, Critic Loss: 205.526407
+  Current Eta: 1.000
+Epoch 133/200
+  BC Loss: 0.025437, QL Loss: -0.999835
+  Actor Loss: -0.974398, Critic Loss: 202.737618
+  Current Eta: 1.000
+Epoch 134/200
+  BC Loss: 0.025478, QL Loss: -0.999856
+  Actor Loss: -0.974378, Critic Loss: 201.746460
+  Current Eta: 1.000
+Epoch 135/200
+  BC Loss: 0.025502, QL Loss: -0.999838
+  Actor Loss: -0.974336, Critic Loss: 204.881077
+  Current Eta: 1.000
+Epoch 136/200
+  BC Loss: 0.025567, QL Loss: -0.999912
+  Actor Loss: -0.974345, Critic Loss: 204.422734
+  Current Eta: 1.000
+Epoch 137/200
+  BC Loss: 0.025477, QL Loss: -0.999856
+  Actor Loss: -0.974379, Critic Loss: 204.913961
+  Current Eta: 1.000
+Epoch 138/200
+  BC Loss: 0.025428, QL Loss: -0.999896
+  Actor Loss: -0.974469, Critic Loss: 205.873930
+  Current Eta: 1.000
+Epoch 139/200
+  BC Loss: 0.025416, QL Loss: -0.999774
+  Actor Loss: -0.974358, Critic Loss: 202.750128
+  Current Eta: 1.000
+Epoch 140/200
+  BC Loss: 0.025420, QL Loss: -0.999843
+  Actor Loss: -0.974423, Critic Loss: 206.852999
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_140.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_140.pth
+Epoch 141/200
+  BC Loss: 0.025252, QL Loss: -0.999835
+  Actor Loss: -0.974584, Critic Loss: 210.599621
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025252 at epoch 141
+Epoch 142/200
+  BC Loss: 0.025494, QL Loss: -0.999933
+  Actor Loss: -0.974439, Critic Loss: 207.530310
+  Current Eta: 1.000
+Epoch 143/200
+  BC Loss: 0.025430, QL Loss: -0.999822
+  Actor Loss: -0.974391, Critic Loss: 210.688552
+  Current Eta: 1.000
+Epoch 144/200
+  BC Loss: 0.025314, QL Loss: -0.999899
+  Actor Loss: -0.974585, Critic Loss: 210.793892
+  Current Eta: 1.000
+Epoch 145/200
+  BC Loss: 0.025511, QL Loss: -0.999885
+  Actor Loss: -0.974375, Critic Loss: 207.904099
+  Current Eta: 1.000
+Epoch 146/200
+  BC Loss: 0.025538, QL Loss: -0.999842
+  Actor Loss: -0.974304, Critic Loss: 208.096963
+  Current Eta: 1.000
+Epoch 147/200
+  BC Loss: 0.025305, QL Loss: -0.999888
+  Actor Loss: -0.974583, Critic Loss: 211.072180
+  Current Eta: 1.000
+Epoch 148/200
+  BC Loss: 0.025449, QL Loss: -0.999918
+  Actor Loss: -0.974469, Critic Loss: 213.532128
+  Current Eta: 1.000
+Epoch 149/200
+  BC Loss: 0.025465, QL Loss: -0.999822
+  Actor Loss: -0.974357, Critic Loss: 213.283953
+  Current Eta: 1.000
+Epoch 150/200
+  BC Loss: 0.025586, QL Loss: -0.999825
+  Actor Loss: -0.974238, Critic Loss: 215.610921
+  Current Eta: 1.000
+Epoch 151/200
+  BC Loss: 0.025397, QL Loss: -0.999789
+  Actor Loss: -0.974392, Critic Loss: 216.947054
+  Current Eta: 1.000
+Epoch 152/200
+  BC Loss: 0.025359, QL Loss: -0.999955
+  Actor Loss: -0.974596, Critic Loss: 211.401789
+  Current Eta: 1.000
+Epoch 153/200
+  BC Loss: 0.025483, QL Loss: -0.999912
+  Actor Loss: -0.974429, Critic Loss: 213.812645
+  Current Eta: 1.000
+Epoch 154/200
+  BC Loss: 0.025249, QL Loss: -0.999916
+  Actor Loss: -0.974667, Critic Loss: 213.503202
+  Current Eta: 1.000
+New best model saved with BC loss: 0.025249 at epoch 154
+Epoch 155/200
+  BC Loss: 0.025278, QL Loss: -0.999803
+  Actor Loss: -0.974525, Critic Loss: 208.143675
+  Current Eta: 1.000
+Epoch 156/200
+  BC Loss: 0.025429, QL Loss: -0.999876
+  Actor Loss: -0.974446, Critic Loss: 212.149638
+  Current Eta: 1.000
+Epoch 157/200
+  BC Loss: 0.025511, QL Loss: -0.999947
+  Actor Loss: -0.974436, Critic Loss: 216.354151
+  Current Eta: 1.000
+Epoch 158/200
+  BC Loss: 0.025517, QL Loss: -0.999927
+  Actor Loss: -0.974410, Critic Loss: 215.470212
+  Current Eta: 1.000
+Epoch 159/200
+  BC Loss: 0.025471, QL Loss: -0.999923
+  Actor Loss: -0.974452, Critic Loss: 214.505432
+  Current Eta: 1.000
+Epoch 160/200
+  BC Loss: 0.025586, QL Loss: -0.999888
+  Actor Loss: -0.974302, Critic Loss: 217.044002
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_160.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_160.pth
+Epoch 161/200
+  BC Loss: 0.025639, QL Loss: -0.999878
+  Actor Loss: -0.974240, Critic Loss: 222.625592
+  Current Eta: 1.000
+Epoch 162/200
+  BC Loss: 0.025667, QL Loss: -0.999905
+  Actor Loss: -0.974238, Critic Loss: 216.569783
+  Current Eta: 1.000
+Epoch 163/200
+  BC Loss: 0.025609, QL Loss: -0.999840
+  Actor Loss: -0.974231, Critic Loss: 221.195701
+  Current Eta: 1.000
+Epoch 164/200
+  BC Loss: 0.025541, QL Loss: -0.999818
+  Actor Loss: -0.974277, Critic Loss: 218.695140
+  Current Eta: 1.000
+Epoch 165/200
+  BC Loss: 0.025449, QL Loss: -0.999941
+  Actor Loss: -0.974492, Critic Loss: 215.137326
+  Current Eta: 1.000
+Epoch 166/200
+  BC Loss: 0.025547, QL Loss: -0.999942
+  Actor Loss: -0.974395, Critic Loss: 220.326865
+  Current Eta: 1.000
+Epoch 167/200
+  BC Loss: 0.025530, QL Loss: -0.999934
+  Actor Loss: -0.974404, Critic Loss: 219.461261
+  Current Eta: 1.000
+Epoch 168/200
+  BC Loss: 0.025586, QL Loss: -0.999985
+  Actor Loss: -0.974399, Critic Loss: 225.334277
+  Current Eta: 1.000
+Epoch 169/200
+  BC Loss: 0.025709, QL Loss: -0.999838
+  Actor Loss: -0.974129, Critic Loss: 217.399594
+  Current Eta: 1.000
+Epoch 170/200
+  BC Loss: 0.025280, QL Loss: -0.999885
+  Actor Loss: -0.974605, Critic Loss: 219.779319
+  Current Eta: 1.000
+Epoch 171/200
+  BC Loss: 0.025546, QL Loss: -0.999841
+  Actor Loss: -0.974295, Critic Loss: 222.806344
+  Current Eta: 1.000
+Epoch 172/200
+  BC Loss: 0.025589, QL Loss: -0.999958
+  Actor Loss: -0.974369, Critic Loss: 221.716685
+  Current Eta: 1.000
+Epoch 173/200
+  BC Loss: 0.025484, QL Loss: -0.999830
+  Actor Loss: -0.974345, Critic Loss: 225.842644
+  Current Eta: 1.000
+Epoch 174/200
+  BC Loss: 0.025355, QL Loss: -0.999839
+  Actor Loss: -0.974484, Critic Loss: 221.773104
+  Current Eta: 1.000
+Epoch 175/200
+  BC Loss: 0.025552, QL Loss: -0.999918
+  Actor Loss: -0.974365, Critic Loss: 224.780274
+  Current Eta: 1.000
+Epoch 176/200
+  BC Loss: 0.025436, QL Loss: -0.999906
+  Actor Loss: -0.974469, Critic Loss: 224.463366
+  Current Eta: 1.000
+Epoch 177/200
+  BC Loss: 0.025521, QL Loss: -0.999950
+  Actor Loss: -0.974429, Critic Loss: 219.736571
+  Current Eta: 1.000
+Epoch 178/200
+  BC Loss: 0.025537, QL Loss: -0.999799
+  Actor Loss: -0.974262, Critic Loss: 228.718776
+  Current Eta: 1.000
+Epoch 179/200
+  BC Loss: 0.025433, QL Loss: -0.999793
+  Actor Loss: -0.974360, Critic Loss: 222.958835
+  Current Eta: 1.000
+Epoch 180/200
+  BC Loss: 0.025454, QL Loss: -0.999848
+  Actor Loss: -0.974393, Critic Loss: 222.248434
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_180.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_180.pth
+Epoch 181/200
+  BC Loss: 0.025276, QL Loss: -0.999869
+  Actor Loss: -0.974593, Critic Loss: 224.817077
+  Current Eta: 1.000
+Epoch 182/200
+  BC Loss: 0.025386, QL Loss: -0.999803
+  Actor Loss: -0.974418, Critic Loss: 224.606431
+  Current Eta: 1.000
+Epoch 183/200
+  BC Loss: 0.025495, QL Loss: -0.999867
+  Actor Loss: -0.974372, Critic Loss: 229.222820
+  Current Eta: 1.000
+Epoch 184/200
+  BC Loss: 0.025495, QL Loss: -0.999857
+  Actor Loss: -0.974362, Critic Loss: 225.658402
+  Current Eta: 1.000
+Epoch 185/200
+  BC Loss: 0.025607, QL Loss: -0.999815
+  Actor Loss: -0.974208, Critic Loss: 225.284986
+  Current Eta: 1.000
+Epoch 186/200
+  BC Loss: 0.025546, QL Loss: -0.999821
+  Actor Loss: -0.974275, Critic Loss: 226.142030
+  Current Eta: 1.000
+Epoch 187/200
+  BC Loss: 0.025435, QL Loss: -0.999975
+  Actor Loss: -0.974540, Critic Loss: 221.141506
+  Current Eta: 1.000
+Epoch 188/200
+  BC Loss: 0.025388, QL Loss: -0.999859
+  Actor Loss: -0.974472, Critic Loss: 224.701596
+  Current Eta: 1.000
+Epoch 189/200
+  BC Loss: 0.025401, QL Loss: -0.999855
+  Actor Loss: -0.974454, Critic Loss: 225.005888
+  Current Eta: 1.000
+Epoch 190/200
+  BC Loss: 0.025430, QL Loss: -0.999951
+  Actor Loss: -0.974521, Critic Loss: 221.217357
+  Current Eta: 1.000
+Epoch 191/200
+  BC Loss: 0.025488, QL Loss: -0.999844
+  Actor Loss: -0.974356, Critic Loss: 222.064694
+  Current Eta: 1.000
+Epoch 192/200
+  BC Loss: 0.025549, QL Loss: -0.999892
+  Actor Loss: -0.974343, Critic Loss: 224.236489
+  Current Eta: 1.000
+Epoch 193/200
+  BC Loss: 0.025468, QL Loss: -0.999842
+  Actor Loss: -0.974373, Critic Loss: 222.843273
+  Current Eta: 1.000
+Epoch 194/200
+  BC Loss: 0.025366, QL Loss: -0.999901
+  Actor Loss: -0.974534, Critic Loss: 219.635761
+  Current Eta: 1.000
+Epoch 195/200
+  BC Loss: 0.025447, QL Loss: -0.999771
+  Actor Loss: -0.974324, Critic Loss: 225.592764
+  Current Eta: 1.000
+Epoch 196/200
+  BC Loss: 0.025526, QL Loss: -0.999889
+  Actor Loss: -0.974363, Critic Loss: 219.597159
+  Current Eta: 1.000
+Epoch 197/200
+  BC Loss: 0.025439, QL Loss: -0.999850
+  Actor Loss: -0.974411, Critic Loss: 224.915126
+  Current Eta: 1.000
+Epoch 198/200
+  BC Loss: 0.025558, QL Loss: -0.999934
+  Actor Loss: -0.974375, Critic Loss: 224.668807
+  Current Eta: 1.000
+Epoch 199/200
+  BC Loss: 0.025369, QL Loss: -0.999928
+  Actor Loss: -0.974558, Critic Loss: 222.740404
+  Current Eta: 1.000
+Epoch 200/200
+  BC Loss: 0.025405, QL Loss: -0.999899
+  Actor Loss: -0.974494, Critic Loss: 227.182677
+  Current Eta: 1.000
+Actor model saved to /kaggle/working/params_offline_dql_improved/actor_200.pth
+Critic model saved to /kaggle/working/params_offline_dql_improved/critic_200.pth
+Q-learning model saved to /kaggle/working/params_offline_dql_improved/best.pth
+
+==================================================
+Improved Training Pipeline Completed Successfully!
+==================================================
+Expert Model: /kaggle/working/bc/actor_best.pth
+Q-Learning Model: /kaggle/working/params_offline_dql_improved/best.pth
+==================================================
+('/kaggle/working/bc/actor_best.pth',
+ '/kaggle/working/params_offline_dql_improved/best.pth')

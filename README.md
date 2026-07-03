@@ -193,3 +193,4 @@ python run_dql_in_carla_improved.py
 ## 致谢
 
 本项目为课程答辩项目，感谢指导教师与团队成员在数据采集、模型训练和 CARLA 仿真测试中的支持。
+- [vsllm](https://vsllm.com) - 模型支持
